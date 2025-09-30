@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JS uzdevums 090925</title>
+  <style>
+    body {
+  font-family: Verdana, sans-serif;
+}
+
+    #colorText, #resizeText, #hiddenText {
+      margin: 10px 0;
+    }
+    .hidden {
+      display: none;
+    }
+    p {
+  font-weight: bold;
+}
+
+    
+  </style>
+</head>
+<body>
+
+  <!-- 1. Teksta krāsas maiņa -->
+  <h2>1. Teksta krāsas maiņa</h2>
+  <p id="colorText">Šis teksts mainīs krāsu!</p>
+  <button id="redBtn">Sarkans</button>
+  <button id="greenBtn">Zaļš</button>
+  <button id="blueBtn">Zils</button>
+
+  <!-- 2. Teksta lieluma maiņa -->
+  <h2>2. Teksta lieluma maiņa</h2>
+  <p id="resizeText" style="font-size: 16px;">Šis ir garāks teikums, kuru var palielināt vai samazināt ar pogām zemāk.</p>
+  <button id="increaseBtn">Palielināt</button>
+  <button id="decreaseBtn">Samazināt</button>
+
+  <!-- 3. Slēpts teksts -->
+  <h2>3. Klikšķini, lai atklātu tekstu</h2>
+  <button id="toggleTitle">Parādīt/paslēpt tekstu</button>
+  <p id="hiddenText" class="hidden">Pārsteigums! Tu atradi paslēpto ziņu.</p>
+
+  <script>
+    // 1. Teksta krāsas maiņa
+    const colorText = document.querySelector("#colorText");
+
+    document.querySelector("#redBtn").onclick = function() {
+      colorText.style.color = "red";
+    };
+
+    document.querySelector("#greenBtn").onclick = function() {
+      colorText.style.color = "green";
+    };
+
+    document.querySelector("#blueBtn").onclick = function() {
+      colorText.style.color = "blue";
+    };
+
+    // 2. Teksta lieluma maiņa
+    const resizeText = document.querySelector("#resizeText");
+
+    document.querySelector("#increaseBtn").onclick = function() {
+      let size = parseInt(resizeText.style.fontSize || "16");
+      resizeText.style.fontSize = (size + 2) + "px";
+    };
+
+    document.querySelector("#decreaseBtn").onclick = function() {
+      let size = parseInt(resizeText.style.fontSize || "16");
+      resizeText.style.fontSize = (size - 2) + "px";
+    };
+
+    // 3. Slēpts/atklāts teksts
+    const toggleTitle = document.querySelector("#toggleTitle");
+    const hiddenText = document.querySelector("#hiddenText");
+
+    toggleTitle.onclick = function() {
+      if (hiddenText.classList.contains("hidden")) {
+        hiddenText.classList.remove("hidden");
+      } else {
+        hiddenText.classList.add("hidden");
+      }
+    };
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.5/js/lightbox.min.js" integrity="sha512-KbRFbjA5bwNan6DvPl1ODUolvTTZ/vckssnFhka5cG80JVa5zSlRPCr055xSgU/q6oMIGhZWLhcbgIC0fyw3RQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.2/jquery.modal.min.js" integrity="sha512-ztxZscxb55lKL+xmWGZEbBHekIzy+1qYKHGZTWZYH1GUwxy0hiA18lW6ORIMj4DHRgvmP/qGcvqwEyFFV7OYVQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.5/css/lightbox.min.css" integrity="sha512-xtV3HfYNbQXS/1R1jP53KbFcU9WXiSA1RFKzl5hRlJgdOJm4OxHCWYpskm6lN0xp0XtKGpAfVShpbvlFH3MDAA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.2/jquery.modal.min.css" integrity="sha512-T3VL1q6jMUIzGLRB9z86oJg9PgF7A55eC2XkB93zyWSqQw3Ju+6IEJZYBfT7E9wOHM7HCMCOZSpcssxnUn6AeQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- 2d spēle -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stage.js/0.8.10/stage.web.min.js" integrity="sha512-JsVaAnx0bty4g51KJ2Ge9KyNZCqFu3RwzJ+aC9UdU5QoBtIUNkvXXehoFTbI2/VXdXJebqhDnOJ22072YjzgHw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style> 
+
+        .modal {
+            max-width: 1000px;
+            background-color: blanchedalmond;
+        }
+    </style>
+</head>
+<body class="bg-gradient">
+    <h1 class="text-6xl text-sky-800 mx-5 ">Tailwind CSS</h1>
+    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ratione enim, similique repellat doloribus neque velit blanditiis adipisci. Totam, placeat vel temporibus aliquam blanditiis, nihil, possimus ex vitae nemo illum quis?</p>
+    <div class="flex">
+        <!-- <a href="https://picsum.photos/id/1/200/300" data-lightbox="bildes1">
+            <img src="https://picsum.photos/id/1/200/300" alt="">
+        </a>
+         <a href="https://picsum.photos/id/5/200/300" data-lightbox="bildes1">
+            <img src="https://picsum.photos/id/5/200/300" alt="">
+         </a>
+         <a href="https://picsum.photos/id/10/200/300" data-lightbox="bildes1">
+            <img src="https://picsum.photos/id/10/200/300" alt="">
+         </a>
+         <a href="https://picsum.photos/id/45/200/300" data-lightbox="bildes1">
+            <img src="https://picsum.photos/id/45/200/300" alt="">
+         </a>
+         <a href="https://picsum.photos/id/78/200/300" data-lightbox="bildes1">
+            <img src="https://picsum.photos/id/78/200/300" alt="">
+         </a>
+         <a href="https://picsum.photos/id/56/200/300" data-lightbox="bildes1">
+            <img src="https://picsum.photos/id/56/200/300" alt="">
+        </a> -->
+
+        <img src="https://picsum.photos/id/1/200/300" alt="">
+        <img src="https://picsum.photos/id/5/200/300" alt="">
+        <img src="https://picsum.photos/id/10/200/300" alt="">
+        <img src="https://picsum.photos/id/78/200/300" alt="">
+
+    </div>
+    
+    <div id="ex1" class="modal">
+    <p>Thanks for clicking. That felt good.</p>
+    <a href="#" rel="modal:close">Close</a>
+    </div>
+    <!-- 
+    <p><a href="#ex1" rel="modal:open">Open Modal</a></p> -->
+<!-- Modal Trigger Button -->
+        <button class="mt-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded shadow-md">
+        Open Modal
+        </button>
+
+    <script>
+  $(document).ready(() => {
+    // Heading click: style images and load posts
+    $('h1').click(() => {
+      $('img').css({ width: "600px", backgroundColor: "#343434" });
+      $('p').text($('h1').text());
+
+      $.get('https://jsonplaceholder.typicode.com/users/1/posts', (resp) => {
+        for (const response of resp) {
+          $('p').append(`
+            <h2>${response.title}</h2>
+            <p>${response.body}</p>
+          `);
+        }
+      });
+    });
+
+    // Convert images to Lightbox links
+    const bildes = $('.flex img');
+    let bildesNr = 0;
+    for (const bilde of bildes) {
+      const src = $(bilde).attr("src");
+      $(bilde).remove();
+      $('.flex').append(`
+        <a href="${src}" data-lightbox="Bildes" data-title="Image ${bildesNr}">
+          <img src="${src}" alt="">
+        </a>
+      `);
+      console.log(src);
+      bildesNr++;
+    }
+
+    // Modal trigger
+    $('button').click(() => {
+      $("#ex1").modal({
+        fadeDuration: 100
+      });
+    });
+  }); 
+</script>
+   
+</body>
+        
+</html>

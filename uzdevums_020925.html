@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Uzdevumi</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+    h2 { color: #333; }
+    .task { background: #fff; padding: 15px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+    input, button { padding: 8px; margin-top: 5px; }
+    .output { margin-top: 10px; font-weight: bold; color: #006400; }
+  </style>
+</head>
+<body>
+
+  <h1>Interaktīvie JavaScript Uzdevumi</h1>
+
+  <!-- 1. Uzdevums: Cikli -->
+  <div class="task">
+    <h2>1. Cikli</h2>
+    <button onclick="showEven()">Rādīt pāra skaitļus (1–50)</button>
+    <button onclick="showOdd()">Rādīt nepāra skaitļus (1–50)</button>
+    <div id="loopOutput" class="output"></div>
+  </div>
+
+  <!-- 2. Uzdevums: Teksta apgriešana -->
+  <div class="task">
+    <h2>2. Apgriezt tekstu</h2>
+    <input type="text" id="textInput" placeholder="Ievadi tekstu">
+    <button onclick="reverseText()">Apgriezt</button>
+    <div id="reverseOutput" class="output"></div>
+  </div>
+
+  <!-- 3. Uzdevums: E-pasta validācija -->
+  <div class="task">
+    <h2>3. E-pasta pārbaude</h2>
+    <input type="text" id="emailInput" placeholder="Ievadi e-pastu">
+    <button onclick="checkEmail()">Pārbaudīt</button>
+    <div id="emailOutput" class="output"></div>
+  </div>
+
+  <script>
+    // 1. Cikli
+    function showEven() {
+      let result = [];
+      for (let i = 2; i <= 50; i += 2) {
+        result.push(i);
+      }
+      document.getElementById("loopOutput").innerText = "Pāra skaitļi: " + result.join(" ");
+    }
+
+    function showOdd() {
+      let result = [];
+      let i = 1;
+      while (i <= 50) {
+        result.push(i);
+        i += 2;
+      }
+      document.getElementById("loopOutput").innerText = "Nepāra skaitļi: " + result.join(" ");
+    }
+
+    // 2. Teksta apgriešana
+    function reverseText() {
+      const text = document.getElementById("textInput").value;
+      const reversed = text.split('').reverse().join('');
+      document.getElementById("reverseOutput").innerText = "Apgrieztais teksts: " + reversed;
+    }
+
+    // 3. E-pasta validācija
+    function validateEmail(email) {
+      const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      return regex.test(email);
+    }
+
+    function checkEmail() {
+      const email = document.getElementById("emailInput").value;
+      const isValid = validateEmail(email);
+      document.getElementById("emailOutput").innerText = `Vai derīgs? → ${isValid ? "Jā ✅" : "Nē ❌"}`;
+    }
+  </script>
+
+</body>
+</html>
